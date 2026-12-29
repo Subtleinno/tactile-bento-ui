@@ -1,42 +1,21 @@
-# 03 — 工作室真人語氣、雙語等寬排版與外框雙模式接線
+# 03 — 工作室真人語氣、雙語等寬排版與 `spatial-islands-ui` 嵌入接線
 
 ---
 
-## 一、平實工作室語氣（Calm Studio Copywriting）
+## 一、與 HeadX `spatial-islands-ui` 的零重疊雙層分工
 
-1. **拒絕企業官腔與全大寫標語**：
-   - 錯誤示範：`SYSTEM ANALYTICS DASHBOARD`、`CHAPTER 01: STRATEGIC OVERVIEW`、`一鍵賦能全方位智能音訊體驗！`
-   - 正確示範：`今晚包廂累計獻唱 14 首（56 分鐘）— 整體音準穩定度達 89%，零人霸麥。`、`點按細桿預覽曲目 · 點擊歌名打開調音抽屜`
-2. **把數字直接揉進短句與副標**：
-   - 卡頭副標不寫空泛解釋（「此圖顯示每週時數」），直接寫真實匯總事實（「本週共 17.4 小時 · 較上週多 2.1 小時」）。
-3. **零 Emoji、零感嘆號轟炸**：所有圖示統一使用 `1.75px` 圓頭單線 `<svg>`（`stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"`）。
-
----
-
-## 二、中英雙語與精密數字排版調校
-
-- **字族配對**：英文與數字優先使用幾何圓潤無襯線 `"Urbanist"` 或 `"Plus Jakarta Sans"`，無縫回退至香港繁體中文 `"PingFang HK"`、`"Noto Sans HK"`。
-- **字級與行高階梯**：
-  - 獨立頂欄主標題：`clamp(28px, 2.8vw, 42px)`，字重 `500`，英文緊字距 `-0.025em`（中文標題不加負字距，行高 `1.2`）；
-  - 核心大數字指標（`.tb-kpi-value`）：`clamp(28px, 2.5vw, 38px)`，字重 `600`，強制 `tabular-nums`；
-  - 卡片標題（`.tb-ctitle`）：`16.5px–17px`，字重 `600`；
-  - 正文與表格（`body` / `.tb-table td`）：`14px–15px`，行高 `1.6–1.65`；
-  - 卡片副標與表頭（`.tb-csub` / `.tb-table th`）：`12px–13.5px`，顏色 `var(--tb-ink-2)` / `var(--tb-ink-3)`。
-- **防止排版孤字**：所有膠囊掣、分段切換項、狀態小標籤與短指標標題一律設 `white-space: nowrap`；彈性列子元素設 `min-inline-size: 0` 防止長字串撐破網格。
+1. **外層導覽（由 `spatial-islands-ui` 負責）**：
+   - 無邊際暖石底盤（`#F4F4F1`）、頂部三座純白懸浮陶瓷島（左上定位島、中上雙層模組導覽島、右上待辦／對話／設定／頭像島）、桌面 `[☰]` 左側上下文樹狀側欄、右側可拉闊 `360–540px` 純文字 AI 對話艙及手機底部模組 Dock。
+   - **禁止**在主畫布或客製 Mini-App 內重複渲染任何頂部標題大橫幅、左側深色小圓軌或桌面底部 Dock。
+2. **內層舞台與浮層組件（由 `tactile-bento-ui` 負責）**：
+   - 在 `.hx-stage-scroll` 主畫布內直接掛載 `<section class="tb-stage">`，使用 `.tb-brief-bar`、`.tb-subnav`、`.tb-bento`、`.tb-card`、`.tb-slab`（每頁 `1–2` 張）、`.tb-card--muted`、`.tb-well`、`.tb-table`、6 款單色微圖表、`.tb-popover`、離邊 `28px` `.tb-drawer` 步進編輯抽屜及無硬框凹槽 `<dialog class="tb-dialog">`。
+3. **品牌作品 `--cnt-*` `0ms` 即時換膚隔離**：
+   - 外圍 Bento 卡與 `.tb-slab` 永遠保持 `var(--tb-*)` 冷靜石材與深炭黑；只有展示客戶品牌的社交圖卡、短片、文件或空間包裝樣張時，在該樣張預覽框內掛載 `.hx-content-stage` 與 `var(--cnt-*)`。
 
 ---
 
-## 三、雙模式接線：獨立全新應用（Standalone）vs 嵌入系統舞台（Embedded）
+## 二、平實工作室語氣與雙語等寬數字排版
 
-### 模式 A：獨立全新應用（`shellMode: "standalone"`）
-適用於從零建構完整獨立網站或桌面級 Web App（如獨立工作室系統、媒體點唱室、SaaS 工具）：
-- 頂層使用 `<div class="tb-app">`：
-  1. `<header class="tb-head">`：左上品牌圓標＋名稱＋狀態小膠囊、正中大號當前頁標題、右上圓形工具掣（搜尋、通知／房碼、亮暗切換、設定、頭像）；
-  2. `<aside class="tb-rail">`：左側垂直居中深色膠囊軌，當前選中項呈現立體白色圓盤（`.is-active`）；
-  3. `<main class="tb-panel">`：以 `margin-block-start: -28px` 微收入 `.tb-head` 下方形成雕塑領口層次，內部放置 `.tb-stage`（真人現況短句 → 細線二級分頁 → `.tb-bento`）；
-  4. `<nav class="tb-dock-wrap">`：底部懸浮主導覽膠囊列 ＋ 右側獨立圓形 `+` 快速建立掣（觸發原生 `<dialog class="tb-dialog">`）。
-
-### 模式 B：嵌入既有系統主畫布（`shellMode: "embedded"`，如嵌入 HeadX `spatial-islands-ui`）
-適用於在已有外層導覽島與右側 AI 對話艙的系統內建構業務模組（如預設 Brand Book）或沙盒 Custom Mini-App（`MAPP-*` / `BSEC-*`）：
-- 省略 `.tb-head`、`.tb-rail` 與 `.tb-dock-wrap`，直接在宿主舞台容器內渲染 `<section class="tb-stage">`，完整沿用 `.tb-brief-bar`、`.tb-subnav`、`.tb-bento`、`.tb-card`、`.tb-slab`、6 款單色微圖表與 `.tb-drawer`。
-- 當舞台內含有「需跟隨客戶品牌 `design.md` `0ms` 即時換膚的作品樣張」時，外圍 Bento 骨架與 `.tb-slab` 保持 `var(--tb-*)` 冷靜中性石材與炭黑，僅在作品樣張預覽框內掛載 `.hx-content-stage` 與 `var(--cnt-*)`，做到外冷靜、內即時換膚。
+- **一句現況短句（`.tb-brief-text`）**：直接匯報當下業務事實與關鍵數字（如「目前共有 6 則跨渠道企劃進行中，2 則已完成圖譜與紅線核對等待真人拍板。」），零全大寫口號、零教學廢話。
+- **減法卡頭副標（`.tb-csub`）**：直接內嵌該卡的總計與單位（如「本週累計 18 則 · 4 個渠道分佈均勻」）。
+- **全域 `tabular-nums` 等寬數字與零 Emoji**：所有指標數字、短編號、版本號、百分比與表格數值強制等寬對齊；圖示一律使用 `1.75px` 圓頭單線純向量 SVG。

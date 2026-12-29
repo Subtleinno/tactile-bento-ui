@@ -1,44 +1,8 @@
 /**
- * Tactile Bento UI — Sculptural Shell, 12-Col Bento, Semantic Slabs & Drawers (v1.0.0)
- * Supports both standalone app mode (.tb-app) and embedded stage mode (.tb-stage).
+ * Tactile Bento UI — Pure Inner-Stage & Overlay Components (v1.1.0)
+ * ZERO Tessel outer bars (.tb-head / .tb-rail / .tb-dock removed).
+ * Designed to mount directly inside HeadX's .hx-stage-scroll or any workspace canvas.
  */
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background: var(--tb-ground);
-  color: var(--tb-ink);
-  font-family: var(--tb-font-sans);
-  font-size: 15px;
-  line-height: 1.6;
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased;
-}
-
-img,
-svg,
-video,
-canvas,
-iframe {
-  display: block;
-  max-inline-size: 100%;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-  color: inherit;
-  font-variant-numeric: tabular-nums;
-}
 
 .tb-num {
   font-variant-numeric: tabular-nums slashed-zero;
@@ -47,256 +11,18 @@ textarea {
 }
 
 /* ==========================================================================
-   1. STANDALONE SCULPTURAL SHELL (.tb-app / .tb-head / .tb-panel / .tb-rail / .tb-dock)
-   ========================================================================== */
-
-.tb-app {
-  min-block-size: 100dvh;
-  padding: 16px 24px 110px 76px;
-  background: var(--tb-ground);
-  position: relative;
-}
-
-.tb-head {
-  inline-size: min(100%, 1080px);
-  min-block-size: clamp(88px, 9.2vw, 128px);
-  margin-inline: auto;
-  padding: 18px 28px;
-  border-radius: var(--tb-radius-head);
-  background: var(--tb-card);
-  box-shadow: var(--tb-shadow-float);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 16px;
-  position: relative;
-  z-index: 12;
-}
-
-.tb-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  min-inline-size: 0;
-}
-
-.tb-brand-mark {
-  inline-size: 36px;
-  block-size: 36px;
-  border-radius: 50%;
-  background: var(--tb-ink);
-  color: var(--tb-card);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.tb-brand-name {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.tb-room-pill {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--tb-ink-2);
-  background: var(--tb-well);
-  padding: 4px 10px;
-  border-radius: var(--tb-radius-pill);
-  white-space: nowrap;
-}
-
-.tb-page-title {
-  margin: 0;
-  font-size: clamp(28px, 2.8vw, 42px);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
-  text-align: center;
-}
-
-.tb-head-tools {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.tb-circle-btn {
-  inline-size: 40px;
-  block-size: 40px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--tb-well);
-  color: var(--tb-ink);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  position: relative;
-  transition: transform var(--tb-fast) var(--tb-ease), background-color var(--tb-fast) var(--tb-ease);
-}
-
-.tb-circle-btn:hover {
-  background: var(--tb-well-deep);
-}
-
-.tb-circle-btn.is-active {
-  background: var(--tb-ink);
-  color: var(--tb-card);
-}
-
-.tb-badge-dot {
-  position: absolute;
-  inset-block-start: 7px;
-  inset-inline-end: 7px;
-  inline-size: 7px;
-  block-size: 7px;
-  border-radius: 50%;
-  background: var(--tb-bad);
-}
-
-/* Stepped Collar Workspace Panel (-28px tuck beneath .tb-head) */
-.tb-panel {
-  inline-size: min(100%, var(--tb-maxw));
-  margin-inline: auto;
-  margin-block-start: calc(var(--tb-overlap) * -1);
-  padding: calc(var(--tb-overlap) + 22px) clamp(18px, 2.4vw, 34px) 34px;
-  border-radius: var(--tb-radius-panel);
-  background: var(--tb-panel);
-  box-shadow:
-    inset 0 1px 0 var(--tb-panel-edge),
-    0 0 0 1px var(--tb-line),
-    0 24px 56px -34px rgba(var(--tb-shadow-rgb) / 0.25);
-  position: relative;
-  z-index: 4;
-}
-
-/* Left Floating Dark Studio Rail */
-.tb-rail {
-  position: fixed;
-  inset-inline-start: 16px;
-  inset-block-start: 50%;
-  transform: translateY(-50%);
-  z-index: 20;
-  background: var(--tb-rail-bg);
-  color: var(--tb-rail-ink);
-  padding: 6px;
-  border-radius: var(--tb-radius-pill);
-  box-shadow: var(--tb-shadow-slab);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.tb-rail-btn {
-  inline-size: 40px;
-  block-size: 40px;
-  border-radius: 50%;
-  border: 0;
-  background: transparent;
-  color: var(--tb-rail-ink);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  position: relative;
-  transition: background-color var(--tb-fast) var(--tb-ease), color var(--tb-fast) var(--tb-ease);
-}
-
-.tb-rail-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.tb-rail-btn.is-active {
-  background: var(--tb-disc-bg);
-  color: var(--tb-disc-ink);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-}
-
-/* Bottom Floating Main Dock */
-.tb-dock-wrap {
-  position: fixed;
-  inset-inline: 0;
-  inset-block-end: 18px;
-  z-index: 24;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.tb-dock {
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.tb-dock-track {
-  background: var(--tb-rail-bg);
-  padding: 5px;
-  border-radius: var(--tb-radius-pill);
-  box-shadow: var(--tb-shadow-slab);
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-}
-
-.tb-dock-item {
-  border: 0;
-  background: transparent;
-  color: var(--tb-rail-ink);
-  padding: 8px 18px;
-  border-radius: var(--tb-radius-pill);
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color var(--tb-fast) var(--tb-ease), color var(--tb-fast) var(--tb-ease);
-}
-
-.tb-dock-item:hover {
-  color: #ffffff;
-}
-
-.tb-dock-item.is-active {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-}
-
-[data-theme="dark"] .tb-dock-item.is-active {
-  background: var(--tb-disc-bg);
-  color: var(--tb-disc-ink);
-}
-
-.tb-dock-plus {
-  inline-size: 42px;
-  block-size: 42px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--tb-rail-bg);
-  color: #ffffff;
-  box-shadow: var(--tb-shadow-slab);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform var(--tb-fast) var(--tb-ease);
-}
-
-.tb-dock-plus:hover {
-  transform: scale(1.04);
-}
-
-/* ==========================================================================
-   2. STAGE BRIEF BAR & HAIRLINE SUB-NAVIGATION (Law 2)
+   1. STAGE BRIEF BAR & HAIRLINE SUB-NAVIGATION
    ========================================================================== */
 
 .tb-stage {
   display: flex;
   flex-direction: column;
   gap: var(--tb-gap);
+  inline-size: 100%;
+  max-inline-size: 1440px;
+  margin-inline: auto;
+  font-family: var(--tb-font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 .tb-brief-bar {
@@ -309,9 +35,9 @@ textarea {
 }
 
 .tb-brief-meta {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--tb-ink-3);
-  margin-block-end: 2px;
+  margin-block-end: 3px;
 }
 
 .tb-brief-text {
@@ -346,8 +72,8 @@ textarea {
 .tb-subtab {
   border: 0;
   background: transparent;
-  padding: 8px 0 11px;
-  font-size: 14px;
+  padding: 6px 0 11px;
+  font-size: 13.8px;
   font-weight: 600;
   color: var(--tb-ink-3);
   cursor: pointer;
@@ -374,7 +100,7 @@ textarea {
 }
 
 /* ==========================================================================
-   3. 12-COLUMN ASYMMETRIC BENTO GRID & 4 SEMANTIC SURFACES (Laws 1 & 4)
+   2. 12-COLUMN ASYMMETRIC BENTO GRID & 4 SEMANTIC SURFACES
    ========================================================================== */
 
 .tb-bento {
@@ -402,6 +128,7 @@ textarea {
   gap: 14px;
   min-inline-size: 0;
   container-type: inline-size;
+  transition: box-shadow var(--tb-med) var(--tb-ease);
 }
 
 .tb-card--muted {
@@ -409,9 +136,8 @@ textarea {
   box-shadow: inset 0 0 0 1px var(--tb-line);
 }
 
-/* Semantic Dark Charcoal Instrument / Hero Slab (Strictly 1–2 per view) */
 .tb-slab {
-  background: linear-gradient(160deg var(--in-oklab), var(--tb-slab-hi) 0%, var(--tb-slab-lo) 82%);
+  background: linear-gradient(160deg var(--in-oklab), var(--tb-slab-hi) 0%, var(--tb-slab-lo) 84%);
   color: var(--tb-slab-ink);
   border-radius: var(--tb-radius);
   padding: var(--tb-pad);
@@ -421,6 +147,23 @@ textarea {
   gap: 14px;
   min-inline-size: 0;
   container-type: inline-size;
+  transition: box-shadow var(--tb-med) var(--tb-ease);
+}
+
+.tb-shimmer {
+  animation: tbShimmerPulse 680ms var(--tb-ease);
+}
+
+@keyframes tbShimmerPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(24, 24, 26, 0.36), var(--tb-shadow-card);
+  }
+  45% {
+    box-shadow: 0 0 0 4px rgba(24, 24, 26, 0.16), var(--tb-shadow-float);
+  }
+  100% {
+    box-shadow: var(--tb-shadow-card);
+  }
 }
 
 .tb-well {
@@ -436,7 +179,7 @@ textarea {
 }
 
 /* ==========================================================================
-   4. SUBTRACTION CARD HEADER & SUNKEN SEGMENTED CONTROL (Law 3)
+   3. SUBTRACTION CARD HEADER & SUNKEN SEGMENTED CONTROL
    ========================================================================== */
 
 .tb-chead {
@@ -455,16 +198,20 @@ textarea {
   font-size: 16.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  line-height: 1.28;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .tb-csub {
   display: block;
   margin-block-start: 2px;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--tb-ink-2);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .tb-slab .tb-csub {
@@ -487,14 +234,14 @@ textarea {
 
 .tb-icon-disc:hover {
   transform: translateY(-1px);
+  background: var(--tb-well-deep);
 }
 
 .tb-slab .tb-icon-disc {
   background: #faf9f6;
-  color: #161618;
+  color: #18181a;
 }
 
-/* Sunken Segmented Pill Switch */
 .tb-seg {
   display: inline-flex;
   align-items: center;
@@ -507,7 +254,7 @@ textarea {
 }
 
 .tb-slab .tb-seg {
-  background: rgba(0, 0, 0, 0.24);
+  background: rgba(0, 0, 0, 0.26);
   box-shadow: inset 0 0 0 1px var(--tb-slab-line);
 }
 
@@ -538,20 +285,20 @@ textarea {
 .tb-slab .tb-seg-btn[aria-pressed="true"],
 .tb-slab .tb-seg-btn.is-active {
   background: #faf9f6;
-  color: #161618;
+  color: #18181a;
 }
 
 /* ==========================================================================
-   5. BUTTONS, INPUTS, SWITCHES, METERS & SEMANTIC MICRO-PILLS
+   4. CAPSULE BUTTONS, SUNKEN INPUTS, STEPPERS, SWITCHES & PILLS
    ========================================================================== */
 
 .tb-btn-primary {
   border: 0;
   background: var(--tb-accent);
   color: var(--tb-accent-ink);
-  padding: 9px 18px;
+  padding: 8.5px 18px;
   border-radius: var(--tb-radius-pill);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -559,16 +306,16 @@ textarea {
   gap: 7px;
   cursor: pointer;
   white-space: nowrap;
-  transition: opacity var(--tb-fast) var(--tb-ease), transform var(--tb-fast) var(--tb-ease);
+  transition: opacity var(--tb-fast) var(--tb-ease);
 }
 
 .tb-btn-primary:hover {
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 .tb-slab .tb-btn-primary {
   background: #faf9f6;
-  color: #161618;
+  color: #18181a;
 }
 
 .tb-btn-ghost {
@@ -576,9 +323,9 @@ textarea {
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--tb-line-strong);
   color: var(--tb-ink);
-  padding: 8px 15px;
+  padding: 7.5px 15px;
   border-radius: var(--tb-radius-pill);
-  font-size: 13px;
+  font-size: 12.8px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -600,7 +347,7 @@ textarea {
 .tb-input {
   inline-size: 100%;
   block-size: 40px;
-  padding: 0 13px;
+  padding: 0 14px;
   border: 0;
   border-radius: 12px;
   background: var(--tb-well);
@@ -614,7 +361,37 @@ textarea {
   box-shadow: inset 0 0 0 1.5px var(--tb-ink), 0 0 0 4px var(--tb-accent-soft);
 }
 
-/* Tactile Pill Toggle Switch */
+.tb-stepper-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--tb-well);
+  padding: 2px 5px;
+  border-radius: var(--tb-radius-pill);
+}
+
+.tb-slab .tb-stepper-inline {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.tb-step-mini {
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.tb-step-mini:hover {
+  background: var(--tb-card);
+  color: var(--tb-ink);
+}
+
 .tb-switch {
   inline-size: 42px;
   block-size: 24px;
@@ -646,7 +423,7 @@ textarea {
   block-size: 18px;
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.26);
   transition: transform var(--tb-fast) var(--tb-ease);
 }
 
@@ -656,15 +433,14 @@ textarea {
 }
 
 .tb-slab .tb-switch[aria-checked="true"] .tb-switch-thumb {
-  background: #161618;
+  background: #18181a;
 }
 
-/* KPI Display Figures & Progress Meters */
 .tb-kpi-value {
-  font-size: clamp(28px, 2.5vw, 38px);
+  font-size: clamp(27px, 2.4vw, 36px);
   font-weight: 600;
   letter-spacing: -0.025em;
-  line-height: 1.08;
+  line-height: 1.1;
 }
 
 .tb-meter {
@@ -694,7 +470,6 @@ textarea {
   background: var(--tb-warn);
 }
 
-/* < 2% Semantic Signal Pills */
 .tb-pill {
   display: inline-flex;
   align-items: center;
@@ -719,7 +494,7 @@ textarea {
 }
 
 /* ==========================================================================
-   6. BORDERLESS HAIRLINE TABLES & KEY-VALUE ROWS (Law 6)
+   5. BORDERLESS HAIRLINE TABLES, FLOW CAPSULES & KEY-VALUE LISTS
    ========================================================================== */
 
 .tb-filter-bar {
@@ -750,6 +525,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
 .tb-filter-pill.is-active {
@@ -774,12 +550,13 @@ textarea {
   font-weight: 600;
   color: var(--tb-ink-3);
   border: 0;
+  white-space: nowrap;
 }
 
 .tb-table td {
   padding: 12px;
   border: 0;
-  font-size: 13.8px;
+  font-size: 13.5px;
   vertical-align: middle;
 }
 
@@ -816,14 +593,60 @@ textarea {
   box-shadow: inset 0 1px 0 var(--tb-slab-line);
 }
 
+.tb-flow-capsules {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.tb-flow-node {
+  flex: 1 1 0;
+  padding: 12px 13px;
+  border-radius: 16px;
+  background: var(--tb-well);
+  min-inline-size: 0;
+}
+
+.tb-flow-node--lead {
+  background: var(--tb-ink);
+  color: var(--tb-card);
+}
+
+.tb-flow-node--mid {
+  background: var(--tb-card-muted);
+}
+
+.tb-flow-link {
+  inline-size: 11px;
+  block-size: 2.5px;
+  background: var(--tb-ink);
+  flex-shrink: 0;
+}
+
 /* ==========================================================================
-   7. FLOATING 28PX STEPPER DRAWER & NATIVE <DIALOG> MODAL (Law 6)
+   6. COMPACT POPOVER, 28PX STEPPER DRAWER & NATIVE <DIALOG> MODAL
    ========================================================================== */
+
+.tb-popover {
+  position: absolute;
+  inset-block-start: calc(100% + 10px);
+  inline-size: 316px;
+  background: var(--tb-opaque);
+  color: var(--tb-ink);
+  border-radius: var(--tb-radius-popover);
+  box-shadow: var(--tb-shadow-float);
+  padding: 18px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: start;
+}
 
 .tb-drawer-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 60;
   background: var(--tb-scrim);
   display: flex;
   justify-content: flex-end;
@@ -831,7 +654,7 @@ textarea {
 }
 
 .tb-drawer {
-  inline-size: min(450px, calc(100% - 20px));
+  inline-size: min(456px, calc(100% - 20px));
   block-size: 100%;
   background: var(--tb-opaque);
   color: var(--tb-ink);
@@ -845,7 +668,6 @@ textarea {
   overscroll-behavior: contain;
 }
 
-/* Horizontal Stage Stepper inside Drawer */
 .tb-stepper {
   display: flex;
   align-items: center;
@@ -912,7 +734,6 @@ textarea {
   background: var(--tb-ink);
 }
 
-/* Native <dialog> Top-Layer Modal */
 dialog.tb-dialog {
   border: 0;
   padding: 0;
@@ -920,7 +741,7 @@ dialog.tb-dialog {
   background: var(--tb-opaque);
   color: var(--tb-ink);
   box-shadow: var(--tb-shadow-float);
-  inline-size: min(540px, calc(100% - 28px));
+  inline-size: min(560px, calc(100% - 28px));
   max-block-size: calc(100dvh - 40px);
 }
 
@@ -941,62 +762,15 @@ dialog.tb-dialog::backdrop {
   gap: 16px;
 }
 
-/* Connected Flow Capsules (Studio Pulse Primitive) */
-.tb-flow-capsules {
-  display: flex;
-  align-items: center;
-  gap: 0;
-}
-
-.tb-flow-node {
-  flex: 1 1 0;
-  padding: 13px 14px;
-  border-radius: 16px;
-  background: var(--tb-well);
-  min-inline-size: 0;
-}
-
-.tb-flow-node--lead {
-  background: var(--tb-ink);
-  color: var(--tb-card);
-}
-
-.tb-flow-node--mid {
-  background: var(--tb-card-muted);
-}
-
-.tb-flow-link {
-  inline-size: 12px;
-  block-size: 2.5px;
-  background: var(--tb-ink);
-  flex-shrink: 0;
+dialog.tb-dialog--wide {
+  inline-size: min(940px, calc(100% - 28px));
 }
 
 /* ==========================================================================
-   8. RESPONSIVE BREAKPOINTS (1080px / 768px / 390px — Zero Horizontal Overflow)
+   7. RESPONSIVE BENTO REFLOW (1200px / 768px / 390px)
    ========================================================================== */
 
-@media (max-width: 1120px) {
-  .tb-app {
-    padding: 14px 18px 104px;
-  }
-
-  .tb-rail {
-    position: relative;
-    inset: auto;
-    transform: none;
-    flex-direction: row;
-    justify-content: center;
-    inline-size: fit-content;
-    margin: 12px auto;
-    z-index: 15;
-  }
-
-  .tb-panel {
-    margin-block-start: 0;
-    padding-block-start: 22px;
-  }
-
+@media (max-width: 1180px) {
   .tb-span-3,
   .tb-span-4,
   .tb-span-5 {
@@ -1009,63 +783,7 @@ dialog.tb-dialog::backdrop {
   }
 }
 
-@media (max-width: 760px) {
-  .tb-app {
-    padding: 12px 12px 98px;
-  }
-
-  .tb-head {
-    grid-template-columns: minmax(0, 1fr) auto;
-    min-block-size: 72px;
-    padding: 12px 14px;
-    gap: 10px;
-  }
-
-  .tb-room-pill {
-    display: none;
-  }
-
-  .tb-head-tools {
-    gap: 5px;
-  }
-
-  .tb-circle-btn {
-    inline-size: 34px;
-    block-size: 34px;
-  }
-
-  .tb-page-title {
-    grid-column: 1 / -1;
-    order: 3;
-    text-align: start;
-    font-size: 24px;
-  }
-
-  .tb-dock-wrap {
-    inset-block-end: 12px;
-    padding-inline: 8px;
-  }
-
-  .tb-dock {
-    max-inline-size: 100%;
-    gap: 6px;
-  }
-
-  .tb-dock-track {
-    padding: 4px;
-  }
-
-  .tb-dock-item {
-    padding: 7px 10px;
-    font-size: 12px;
-  }
-
-  .tb-dock-plus {
-    inline-size: 36px;
-    block-size: 36px;
-    flex-shrink: 0;
-  }
-
+@media (max-width: 768px) {
   .tb-span-3,
   .tb-span-4,
   .tb-span-5,
