@@ -52,7 +52,7 @@ textarea {
 
 .tb-app {
   min-block-size: 100dvh;
-  padding: 16px var(--tb-side) 96px;
+  padding: 16px 24px 110px 76px;
   background: var(--tb-ground);
   position: relative;
 }
@@ -335,6 +335,12 @@ textarea {
   border-block-end: 1px solid var(--tb-line);
   padding-inline: 2px;
   overflow-x: auto;
+  overflow-y: clip;
+  scrollbar-width: none;
+}
+
+.tb-subnav::-webkit-scrollbar {
+  display: none;
 }
 
 .tb-subtab {
@@ -361,7 +367,7 @@ textarea {
   content: "";
   position: absolute;
   inset-inline: 0;
-  inset-block-end: -1px;
+  inset-block-end: 0;
   block-size: 2px;
   border-radius: 2px;
   background: var(--tb-ink);
@@ -971,13 +977,24 @@ dialog.tb-dialog::backdrop {
    ========================================================================== */
 
 @media (max-width: 1120px) {
+  .tb-app {
+    padding: 14px 18px 104px;
+  }
+
   .tb-rail {
-    position: static;
+    position: relative;
+    inset: auto;
     transform: none;
     flex-direction: row;
     justify-content: center;
     inline-size: fit-content;
-    margin: 12px auto 0;
+    margin: 12px auto;
+    z-index: 15;
+  }
+
+  .tb-panel {
+    margin-block-start: 0;
+    padding-block-start: 22px;
   }
 
   .tb-span-3,
@@ -994,20 +1011,59 @@ dialog.tb-dialog::backdrop {
 
 @media (max-width: 760px) {
   .tb-app {
-    padding-inline: 12px;
+    padding: 12px 12px 98px;
   }
 
   .tb-head {
-    grid-template-columns: 1fr auto;
-    min-block-size: 76px;
-    padding: 14px 18px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-block-size: 72px;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .tb-room-pill {
+    display: none;
+  }
+
+  .tb-head-tools {
+    gap: 5px;
+  }
+
+  .tb-circle-btn {
+    inline-size: 34px;
+    block-size: 34px;
   }
 
   .tb-page-title {
     grid-column: 1 / -1;
     order: 3;
     text-align: start;
-    font-size: 26px;
+    font-size: 24px;
+  }
+
+  .tb-dock-wrap {
+    inset-block-end: 12px;
+    padding-inline: 8px;
+  }
+
+  .tb-dock {
+    max-inline-size: 100%;
+    gap: 6px;
+  }
+
+  .tb-dock-track {
+    padding: 4px;
+  }
+
+  .tb-dock-item {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .tb-dock-plus {
+    inline-size: 36px;
+    block-size: 36px;
+    flex-shrink: 0;
   }
 
   .tb-span-3,
