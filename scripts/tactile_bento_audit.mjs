@@ -25,7 +25,7 @@ if (!fs.existsSync(targetDir)) {
 const SCANNED_EXTS = new Set(['.css', '.tsx', '.jsx', '.html', '.ts']);
 const TOKEN_FILES = new Set(['tactile-tokens.css', 'tokens.css']);
 
-const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+const EMOJI_RE = /(?:\p{RI}\p{RI}|[\u{1F300}-\u{1FAFF}\u{2705}\u{2728}\u{274C}\u{274E}\u{2753}-\u{2757}\u{26A1}\u{26D4}]|.\uFE0F)/u;
 const FORBIDDEN_NEON_HEX_RE = /#(?:00ff00|22c55e|10b981|8b5cf6|6366f1|a855f7|ec4899|06b6d4)\b/i;
 const HUNDRED_VW_RE = /\b100vw\b/;
 const PHOTO_BLUR_BG_RE = /backdrop-filter\s*:\s*blur\(\s*(?:2[4-9]|[3-9]\d)\s*px\s*\)/i;
