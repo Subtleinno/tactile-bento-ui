@@ -35,6 +35,11 @@
   --tb-slab-muted: #b8b7b2;
   --tb-slab-well: rgba(255, 255, 255, 0.08);
   --tb-slab-line: rgba(255, 255, 255, 0.12);
+  --tb-slab-cta-bg: #faf9f6;
+  --tb-slab-cta-ink: #18181a;
+  --tb-slab-warn-bg: #e5a952;
+  --tb-slab-warn-ink: #1c1306;
+  --tb-thumb-pure: #ffffff;
 
   /* Ink & Hairline Hierarchy (Aligned with HeadX #18181A Carbon Ink) */
   --tb-ink: #18181a;
